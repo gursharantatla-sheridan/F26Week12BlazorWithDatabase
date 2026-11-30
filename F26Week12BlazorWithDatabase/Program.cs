@@ -1,4 +1,7 @@
 using F26Week12BlazorWithDatabase.Components;
+using F26Week12BlazorWithDatabase.Data;
+using F26Week12BlazorWithDatabase.Services;
+using Microsoft.EntityFrameworkCore;
 
 namespace F26Week12BlazorWithDatabase
 {
@@ -11,6 +14,15 @@ namespace F26Week12BlazorWithDatabase
             // Add services to the container.
             builder.Services.AddRazorComponents()
                 .AddInteractiveServerComponents();
+
+
+            // register the context class
+            string connStr = builder.Configuration.GetConnectionString("DefaultConnection")!;
+            builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlServer(connStr));
+
+            // register the service class
+            builder.Services.AddScoped<ProductService>();
+
 
             var app = builder.Build();
 
